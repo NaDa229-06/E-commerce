@@ -2,23 +2,57 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import ProductCard from "@/components/products/ProductCard";
-import { BoxIcon, CloseIcon, FilterIcon } from "@/components/ui/Icons";
-import { getCategories } from "@/services/categories";
+import { BoxIcon, CloseIcon, FilterIcon, FolderIcon } from "@/components/ui/Icons";
+import { getBrands } from "@/services/brands";
+import { getCategories, getSubCategoriesOnCategory } from "@/services/categories";
 import { getProducts } from "@/services/products";
 
 export const metadata: Metadata = { title: "All Products" };
 
 type Props = {
-  searchParams: Promise<{ category?: string }>;
+  searchParams: Promise<{ category?: string; subcategory?: string; brand?: string }>;
 };
 
 export default async function ProductsPage({ searchParams }: Props) {
-  // Read ?category=... from the URL (example: /products?category=123)
-  const { category: categoryId } = await searchParams;
+  // Read the filters from the URL
+  // Examples: /products?brand=1   /products?category=2&subcategory=3
+  const { category: categoryId, subcategory: subcategoryId, brand: brandId } = await searchParams;
 
-  const products = await getProducts(categoryId);
-  const categories = await getCategories();
-  const category = categories.find((item) => item._id === categoryId);
+  const products = await getProducts({ category: categoryId, subcategory: subcategoryId, brand: brandId });
+
+  // Find the names and images of the selected filters
+  const category = categoryId ? (await getCategories()).find((item) => item._id === categoryId) : undefined;
+  const subcategory =
+    categoryId && subcategoryId
+      ? (await getSubCategoriesOnCategory(categoryId)).find((item) => item._id === subcategoryId)
+      : undefined;
+  const brand = brandId ? (await getBrands()).find((item) => item._id === brandId) : undefined;
+
+  // Header text: changes depending on the filter
+  let title = "All Products";
+  let subtitle = "Explore our complete product collection";
+  let parent = null; // the middle link in the breadcrumb (Categories / Brands)
+
+  if (category) {
+    title = category.name;
+    subtitle = `Browse products in ${category.name}`;
+    parent = { name: "Categories", href: "/categories" };
+  }
+  if (subcategory) {
+    title = subcategory.name;
+    subtitle = `Browse ${subcategory.name} products`;
+  }
+  if (brand) {
+    title = brand.name;
+    subtitle = `Shop ${brand.name} products`;
+    parent = { name: "Brands", href: "/brands" };
+  }
+
+  // The chips under "Active Filters". "removeHref" is where the × button goes.
+  const activeFilters = [];
+  if (category) activeFilters.push({ name: category.name, removeHref: "/products" });
+  if (subcategory) activeFilters.push({ name: subcategory.name, removeHref: `/products?category=${categoryId}` });
+  if (brand) activeFilters.push({ name: brand.name, removeHref: "/products" });
 
   return (
     <>
@@ -27,44 +61,48 @@ export default async function ProductsPage({ searchParams }: Props) {
         <div className="container">
           <p className="text-sm">
             <Link href="/" className="hover:underline">Home</Link>
-            {category && (
+            {parent && (
               <>
                 {" / "}
-                <Link href="/categories" className="hover:underline">Categories</Link>
+                <Link href={parent.href} className="hover:underline">{parent.name}</Link>
               </>
             )}
             {" / "}
-            <b>{category ? category.name : "All Products"}</b>
+            <b>{title}</b>
           </p>
           <div className="mt-5 flex items-center gap-4">
             <span className="grid size-14 place-items-center overflow-hidden rounded-xl bg-white/20">
-              {category ? (
+              {subcategory ? (
+                <FolderIcon className="size-7" />
+              ) : brand ? (
+                <Image src={brand.image} alt={brand.name} width={56} height={56} className="size-full bg-white object-contain" />
+              ) : category ? (
                 <Image src={category.image} alt={category.name} width={56} height={56} className="size-full object-cover" />
               ) : (
                 <BoxIcon className="size-7" />
               )}
             </span>
             <div>
-              <h1 className="text-3xl font-bold">{category ? category.name : "All Products"}</h1>
-              <p className="text-white/90">
-                {category ? `Browse products in ${category.name}` : "Explore our complete product collection"}
-              </p>
+              <h1 className="text-3xl font-bold">{title}</h1>
+              <p className="text-white/90">{subtitle}</p>
             </div>
           </div>
         </div>
       </section>
 
       <section className="container py-8">
-        {/* Active filter */}
-        {category && (
-          <div className="mb-4 flex items-center gap-3 text-sm text-gray-600">
+        {/* Active filters */}
+        {activeFilters.length > 0 && (
+          <div className="mb-4 flex flex-wrap items-center gap-3 text-sm text-gray-600">
             <FilterIcon className="size-4" /> Active Filters:
-            <span className="flex items-center gap-1 rounded-full bg-green-50 px-3 py-1 text-green-700">
-              {category.name}
-              <Link href="/products" aria-label="Remove filter">
-                <CloseIcon className="size-3.5" />
-              </Link>
-            </span>
+            {activeFilters.map((filter) => (
+              <span key={filter.name} className="flex items-center gap-1 rounded-full bg-green-50 px-3 py-1 text-green-700">
+                {filter.name}
+                <Link href={filter.removeHref} aria-label={`Remove ${filter.name}`}>
+                  <CloseIcon className="size-3.5" />
+                </Link>
+              </span>
+            ))}
             <Link href="/products" className="underline hover:text-green-600">Clear all</Link>
           </div>
         )}
@@ -72,7 +110,16 @@ export default async function ProductsPage({ searchParams }: Props) {
         <p className="mb-4 text-sm text-gray-500">Showing {products.length} products</p>
 
         {products.length === 0 ? (
-          <p className="py-20 text-center text-gray-500">No products found in this category.</p>
+          <div className="py-16 text-center">
+            <span className="mx-auto grid size-16 place-items-center rounded-full bg-gray-100 text-gray-400">
+              <BoxIcon className="size-8" />
+            </span>
+            <h2 className="mt-4 font-semibold text-gray-800">No Products Found</h2>
+            <p className="mt-1 text-sm text-gray-500">No products match your current filters.</p>
+            <Link href="/products" className="mt-5 inline-block rounded-lg bg-green-600 px-6 py-2.5 font-semibold text-white hover:bg-green-700">
+              View All Products
+            </Link>
+          </div>
         ) : (
           <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5">
             {products.map((product) => (

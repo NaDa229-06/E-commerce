@@ -81,3 +81,10 @@ export const StarIcon = (props: IconProps) => (
     <path d="M12 2l3 6.3 6.9.9-5 4.8 1.2 6.9L12 17.6 5.9 20.9 7.1 14l-5-4.8 6.9-.9z" />
   </svg>
 );
+export const ArrowLeftIcon = (props: IconProps) => <Icon {...props} path="M19 12H5M11 6l-6 6 6 6" />;
+export const FolderIcon = (props: IconProps) => (
+  <Icon {...props} path="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />
+);
+export const TagIcon = (props: IconProps) => (
+  <Icon {...props} path="M20.6 13.4l-7.2 7.2a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8zM7.5 7.5h.01" />
+);

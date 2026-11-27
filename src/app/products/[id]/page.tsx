@@ -23,7 +23,7 @@ export default async function ProductDetailsPage({ params }: Props) {
   const product = await getSingleProduct(id);
 
   // "You May Also Like" = products from the same category, without this product
-  const categoryProducts = await getProducts(product.category._id);
+  const categoryProducts = await getProducts({ category: product.category._id });
   const relatedProducts = categoryProducts.filter((item) => item._id !== product._id);
 
   // Some products have priceAfterDiscount = 0, which means "no discount"
