@@ -1,7 +1,6 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  /* config options here */
   experimental: {
     agentFeedback: true,
   },
@@ -14,6 +13,10 @@ const nextConfig: NextConfig = {
         as: "*.css",
       },
     },
+  },
+  // Allow next/image to load pictures from the Route API
+  images: {
+    remotePatterns: [{ protocol: "https", hostname: "ecommerce.routemisr.com" }],
   },
 };
 

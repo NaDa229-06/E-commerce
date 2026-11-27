@@ -1,0 +1,83 @@
+// Simple SVG icons. Use them like: <CartIcon className="size-5" />
+
+type IconProps = { className?: string };
+
+function Icon({ path, className = "size-5" }: IconProps & { path: string }) {
+  return (
+    <svg
+      aria-hidden="true"
+      className={className}
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    >
+      <path d={path} />
+    </svg>
+  );
+}
+
+export const CartIcon = (props: IconProps) => (
+  <Icon {...props} path="M3 3h2l2.2 12.2a2 2 0 0 0 2 1.6h9.5a2 2 0 0 0 1.9-1.4L22 8H6M10 21a1 1 0 1 0 0-2 1 1 0 0 0 0 2zm8 0a1 1 0 1 0 0-2 1 1 0 0 0 0 2z" />
+);
+export const HeartIcon = (props: IconProps) => (
+  <Icon {...props} path="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l7.8-7.5 1.1-1.1a5.5 5.5 0 0 0-.1-7.8z" />
+);
+export const SearchIcon = (props: IconProps) => (
+  <Icon {...props} path="M21 21l-4.35-4.35M18.5 11a7.5 7.5 0 1 1-15 0 7.5 7.5 0 0 1 15 0z" />
+);
+export const UserIcon = (props: IconProps) => (
+  <Icon {...props} path="M20 21a8 8 0 0 0-16 0M12 11a5 5 0 1 0 0-10 5 5 0 0 0 0 10z" />
+);
+export const MenuIcon = (props: IconProps) => <Icon {...props} path="M4 6h16M4 12h16M4 18h16" />;
+export const CloseIcon = (props: IconProps) => <Icon {...props} path="M6 6l12 12M18 6L6 18" />;
+export const PlusIcon = (props: IconProps) => <Icon {...props} path="M12 5v14M5 12h14" />;
+export const EyeIcon = (props: IconProps) => (
+  <Icon {...props} path="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12zm10 3a3 3 0 1 0 0-6 3 3 0 0 0 0 6z" />
+);
+export const CompareIcon = (props: IconProps) => (
+  <Icon {...props} path="M4 4v5h5M20 20v-5h-5M5.5 15a7 7 0 0 0 12.4 1.5M18.5 9A7 7 0 0 0 6.1 7.5" />
+);
+export const ArrowRightIcon = (props: IconProps) => <Icon {...props} path="M5 12h14M13 6l6 6-6 6" />;
+export const ChevronLeftIcon = (props: IconProps) => <Icon {...props} path="M15 18l-6-6 6-6" />;
+export const ChevronRightIcon = (props: IconProps) => <Icon {...props} path="M9 18l6-6-6-6" />;
+export const TruckIcon = (props: IconProps) => (
+  <Icon {...props} path="M3 7h11v10H3zM14 11h4l3 3v3h-7zM7 21a2 2 0 1 0 0-4 2 2 0 0 0 0 4zm11 0a2 2 0 1 0 0-4 2 2 0 0 0 0 4z" />
+);
+export const ShieldIcon = (props: IconProps) => (
+  <Icon {...props} path="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11zM9 11l2 2 4-4" />
+);
+export const ReturnIcon = (props: IconProps) => (
+  <Icon {...props} path="M3 12a9 9 0 1 0 9-9 9.2 9.2 0 0 0-6.4 2.6L3 8M3 3v5h5" />
+);
+export const HeadsetIcon = (props: IconProps) => (
+  <Icon {...props} path="M3 14v-2a9 9 0 0 1 18 0v2M3 14v4a2 2 0 0 0 2 2h2v-8H5a2 2 0 0 0-2 2zm18 0v4a2 2 0 0 1-2 2h-2v-8h2a2 2 0 0 1 2 2z" />
+);
+export const PhoneIcon = (props: IconProps) => (
+  <Icon {...props} path="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z" />
+);
+export const MailIcon = (props: IconProps) => (
+  <Icon {...props} path="M4 4h16a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2zm18 2-10 7L2 6" />
+);
+export const GiftIcon = (props: IconProps) => (
+  <Icon {...props} path="M20 12v10H4V12M2 7h20v5H2zM12 22V7M12 7H7.5a2.5 2.5 0 1 1 0-5C11 2 12 7 12 7zm0 0h4.5a2.5 2.5 0 1 0 0-5C13 2 12 7 12 7z" />
+);
+export const BoxIcon = (props: IconProps) => (
+  <Icon {...props} path="M21 8l-9-5-9 5 9 5 9-5zM3 8v8l9 5 9-5V8M12 13v8" />
+);
+export const ChevronDownIcon = (props: IconProps) => <Icon {...props} path="M6 9l6 6 6-6" />;
+export const HomeIcon = (props: IconProps) => <Icon {...props} path="M3 10l9-7 9 7v10a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z" />;
+export const CheckIcon = (props: IconProps) => <Icon {...props} path="M5 12l5 5L20 7" />;
+export const MinusIcon = (props: IconProps) => <Icon {...props} path="M5 12h14" />;
+export const BoltIcon = (props: IconProps) => <Icon {...props} path="M13 2L4 14h7l-1 8 9-12h-7z" />;
+export const FilterIcon = (props: IconProps) => <Icon {...props} path="M3 4h18l-7 8v6l-4 2v-8z" />;
+export const ShareIcon = (props: IconProps) => (
+  <Icon {...props} path="M18 8a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM6 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6zm12 7a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM8.6 13.5l6.8 4M15.4 6.5l-6.8 4" />
+);
+export const StarIcon = (props: IconProps) => (
+  <svg aria-hidden="true" className={props.className ?? "size-5"} viewBox="0 0 24 24" fill="currentColor">
+    <path d="M12 2l3 6.3 6.9.9-5 4.8 1.2 6.9L12 17.6 5.9 20.9 7.1 14l-5-4.8 6.9-.9z" />
+  </svg>
+);
