@@ -1,8 +1,44 @@
-import Link from "next/link";
-import { FacebookIcon, GoogleIcon, LockIcon, MailIcon, ShieldIcon, StarIcon, UsersIcon } from "@/components/ui/Icons";
+"use client";
 
-// Login form: design only for now. Later we will add react-hook-form + zod here (like RegisterForm)
+import { zodResolver } from "@hookform/resolvers/zod";
+import { signIn } from "next-auth/react";
+import Link from "next/link";
+import { useRouter } from "next/navigation";
+import { useForm } from "react-hook-form";
+import { toast } from "react-toastify";
+import { FacebookIcon, GoogleIcon, LockIcon, MailIcon, ShieldIcon, StarIcon, UsersIcon } from "@/components/ui/Icons";
+import { loginScheme, loginSchemeType } from "../../scheme/login.scheme";
+
 export default function LoginForm() {
+  const router = useRouter();
+
+  const {
+    register,
+    handleSubmit,
+    formState: { errors, isSubmitting },
+  } = useForm<loginSchemeType>({
+    resolver: zodResolver(loginScheme),
+    mode: "onTouched", // show the error when the user leaves the input
+    defaultValues: { email: "", password: "" },
+  });
+
+  
+  async function onSubmit(data: loginSchemeType) {
+   
+    const result = await signIn("credentials", {
+      email: data.email,
+      password: data.password,
+      redirect: false,
+    });
+
+    if (result?.ok) {
+      toast.success("Welcome back!");
+      router.push("/");
+    } else {
+      toast.error(result?.error ?? "Something went wrong, please try again");
+    }
+  }
+
   return (
     <div className="rounded-2xl bg-white p-8 shadow-lg">
       <p className="text-center text-3xl font-bold">
@@ -26,7 +62,7 @@ export default function LoginForm() {
         <span className="h-px flex-1 bg-gray-200" /> OR CONTINUE WITH EMAIL <span className="h-px flex-1 bg-gray-200" />
       </div>
 
-      <form className="space-y-5">
+      <form onSubmit={handleSubmit(onSubmit)} noValidate className="space-y-5">
         <div>
           <label htmlFor="email" className="mb-2 block text-sm font-semibold text-gray-700">Email Address</label>
           <div className="relative">
@@ -35,9 +71,13 @@ export default function LoginForm() {
               id="email"
               type="email"
               placeholder="Enter your email"
-              className="w-full rounded-xl border-2 border-gray-200 py-3 pl-11 pr-4 outline-none focus:border-green-500"
+              {...register("email")}
+              className={`w-full rounded-xl border-2 py-3 pl-11 pr-4 outline-none focus:border-green-500 ${
+                errors.email ? "border-red-400" : "border-gray-200"
+              }`}
             />
           </div>
+          {errors.email && <p className="mt-1 text-sm text-red-500">{errors.email.message}</p>}
         </div>
 
         <div>
@@ -51,17 +91,25 @@ export default function LoginForm() {
               id="password"
               type="password"
               placeholder="Enter your password"
-              className="w-full rounded-xl border-2 border-gray-200 py-3 pl-11 pr-4 outline-none focus:border-green-500"
+              {...register("password")}
+              className={`w-full rounded-xl border-2 py-3 pl-11 pr-4 outline-none focus:border-green-500 ${
+                errors.password ? "border-red-400" : "border-gray-200"
+              }`}
             />
           </div>
+          {errors.password && <p className="mt-1 text-sm text-red-500">{errors.password.message}</p>}
         </div>
 
         <label className="flex items-center gap-3 text-sm text-gray-700">
           <input type="checkbox" className="size-4 accent-green-600" /> Keep me signed in
         </label>
 
-        <button type="submit" className="w-full rounded-xl bg-green-600 py-3 font-semibold text-white hover:bg-green-700">
-          Sign In
+        <button
+          type="submit"
+          disabled={isSubmitting}
+          className="w-full rounded-xl bg-green-600 py-3 font-semibold text-white hover:bg-green-700 disabled:opacity-60"
+        >
+          {isSubmitting ? "Signing In..." : "Sign In"}
         </button>
       </form>
 
