@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
+import { notFound } from "next/navigation";
 import ProductCard from "@/components/products/ProductCard";
 import { BoxIcon, CloseIcon, FilterIcon, FolderIcon } from "@/components/ui/Icons";
 import { getBrands } from "@/services/brands";
@@ -8,6 +9,10 @@ import { getCategories, getSubCategoriesOnCategory } from "@/services/categories
 import { getProducts } from "@/services/products";
 
 export const metadata: Metadata = { title: "All Products" };
+
+// This page can show "Not Found" (wrong id in the URL), so we turn off
+// Next.js's "instant" check here. Otherwise it shows an "Issue" in development.
+export const instant = false;
 
 type Props = {
   searchParams: Promise<{ category?: string; subcategory?: string; brand?: string }>;
@@ -18,15 +23,20 @@ export default async function ProductsPage({ searchParams }: Props) {
   // Examples: /products?brand=1   /products?category=2&subcategory=3
   const { category: categoryId, subcategory: subcategoryId, brand: brandId } = await searchParams;
 
-  const products = await getProducts({ category: categoryId, subcategory: subcategoryId, brand: brandId });
-
   // Find the names and images of the selected filters
   const category = categoryId ? (await getCategories()).find((item) => item._id === categoryId) : undefined;
   const subcategory =
-    categoryId && subcategoryId
-      ? (await getSubCategoriesOnCategory(categoryId)).find((item) => item._id === subcategoryId)
+    category && subcategoryId
+      ? (await getSubCategoriesOnCategory(category._id)).find((item) => item._id === subcategoryId)
       : undefined;
   const brand = brandId ? (await getBrands()).find((item) => item._id === brandId) : undefined;
+
+  // If an id in the URL is wrong, show the "Not Found" page
+  if (categoryId && !category) notFound();
+  if (subcategoryId && !subcategory) notFound();
+  if (brandId && !brand) notFound();
+
+  const products = await getProducts({ category: categoryId, subcategory: subcategoryId, brand: brandId });
 
   // Header text: changes depending on the filter
   let title = "All Products";

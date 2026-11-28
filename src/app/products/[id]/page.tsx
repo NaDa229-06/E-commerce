@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { notFound } from "next/navigation";
 import AddToCartBox from "@/components/products/AddToCartBox";
 import ProductImages from "@/components/products/ProductImages";
 import ProductTabs from "@/components/products/ProductTabs";
@@ -13,6 +14,10 @@ const features = [
   { title: "Secure Payment", text: "100% Protected", icon: ShieldIcon },
 ];
 
+// This page can show "Not Found" (wrong id in the URL), so we turn off
+// Next.js's "instant" check here. Otherwise it shows an "Issue" in development.
+export const instant = false;
+
 type Props = {
   params: Promise<{ id: string }>;
 };
@@ -20,7 +25,9 @@ type Props = {
 export default async function ProductDetailsPage({ params }: Props) {
   // Read the product id from the URL (example: /products/123)
   const { id } = await params;
-  const product = await getSingleProduct(id);
+  // If the id is wrong, the API fails → show the "Not Found" page instead of an error
+  const product = await getSingleProduct(id).catch(() => null);
+  if (!product) notFound();
 
   // "You May Also Like" = products from the same category, without this product
   const categoryProducts = await getProducts({ category: product.category._id });

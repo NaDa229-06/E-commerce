@@ -4,6 +4,10 @@ import { notFound } from "next/navigation";
 import { ArrowLeftIcon, ArrowRightIcon, FolderIcon } from "@/components/ui/Icons";
 import { getCategories, getSubCategoriesOnCategory } from "@/services/categories";
 
+// This page can show "Not Found" (wrong id in the URL), so we turn off
+// Next.js's "instant" check here. Otherwise it shows an "Issue" in development.
+export const instant = false;
+
 type Props = {
   params: Promise<{ id: string }>;
 };
