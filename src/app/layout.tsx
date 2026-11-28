@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
 import { Geist } from "next/font/google";
+import { ToastContainer } from "react-toastify";
 import Footer from "@/components/layout/Footer";
 import Navbar from "@/components/layout/Navbar";
-import { getCategories } from "@/services/categories";
+import { getCategories } from "@/app/(pages)/categories/_api/getCategories";
 import "./globals.css";
 
 const geist = Geist({ subsets: ["latin"] });
@@ -21,6 +22,8 @@ export default async function RootLayout({ children }: { children: React.ReactNo
         <Navbar categories={categories} />
         <main className="flex-1">{children}</main>
         <Footer />
+        {/* Shows the toast messages (example: "Account created successfully") */}
+        <ToastContainer position="top-right" autoClose={3000} />
       </body>
     </html>
   );

@@ -1,3 +1,4 @@
+
 import Link from "next/link";
 import BackButton from "@/components/ui/BackButton";
 import { CartIcon, HomeIcon } from "@/components/ui/Icons";
@@ -19,8 +20,7 @@ const decorations = [
   { icon: "🌱", position: "right-[16%] bottom-[8%]" },
 ];
 
-// Next.js shows this page automatically when a URL does not exist,
-// or when a page calls notFound()
+// The "Not Found" design. app/not-found.tsx uses it, and you can use it anywhere: <NotFound />
 export default function NotFound() {
   return (
     <section className="relative overflow-hidden bg-linear-to-b from-gray-50 to-white py-16">

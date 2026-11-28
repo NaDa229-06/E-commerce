@@ -88,3 +88,25 @@ export const FolderIcon = (props: IconProps) => (
 export const TagIcon = (props: IconProps) => (
   <Icon {...props} path="M20.6 13.4l-7.2 7.2a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8zM7.5 7.5h.01" />
 );
+export const LockIcon = (props: IconProps) => (
+  <Icon {...props} path="M5 11h14v10H5zM8 11V7a4 4 0 0 1 8 0v4" />
+);
+export const UserPlusIcon = (props: IconProps) => (
+  <Icon {...props} path="M16 21a7 7 0 0 0-14 0M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM19 8v6M16 11h6" />
+);
+export const UsersIcon = (props: IconProps) => (
+  <Icon {...props} path="M16 21a6 6 0 0 0-12 0M10 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM22 21a6 6 0 0 0-4-5.6M16 3.1a4 4 0 0 1 0 7.8" />
+);
+
+// Brand logos (colored, so they don't use "currentColor")
+export const GoogleIcon = ({ className = "size-5" }: IconProps) => (
+  <svg aria-hidden="true" className={className} viewBox="0 0 24 24">
+    <path fill="#EA4335" d="M12 10.2v3.9h5.5c-.2 1.3-1.6 3.9-5.5 3.9-3.3 0-6-2.7-6-6.1s2.7-6.1 6-6.1c1.9 0 3.1.8 3.8 1.5l2.6-2.5C16.8 3.3 14.6 2.3 12 2.3 6.6 2.3 2.3 6.6 2.3 12s4.3 9.7 9.7 9.7c5.6 0 9.3-3.9 9.3-9.5 0-.6-.1-1.1-.2-1.6H12z" />
+  </svg>
+);
+export const FacebookIcon = ({ className = "size-5" }: IconProps) => (
+  <svg aria-hidden="true" className={className} viewBox="0 0 24 24">
+    <circle cx="12" cy="12" r="10" fill="#1877F2" />
+    <path fill="#fff" d="M13.4 21.9v-7.1h2.4l.4-2.8h-2.8v-1.8c0-.8.2-1.4 1.4-1.4h1.5V6.3c-.3 0-1.1-.1-2.2-.1-2.2 0-3.7 1.3-3.7 3.8V12H8v2.8h2.4v7.1h3z" />
+  </svg>
+);

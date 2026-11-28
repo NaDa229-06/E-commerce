@@ -22,8 +22,8 @@ const columns = [
     links: [
       { name: "Wishlist", href: "/wishlist" },
       { name: "Shopping Cart", href: "/cart" },
-      { name: "Sign In", href: "/auth" },
-      { name: "Create Account", href: "/auth" },
+      { name: "Sign In", href: "/auth/login" },
+      { name: "Create Account", href: "/auth/register" },
     ],
   },
   {

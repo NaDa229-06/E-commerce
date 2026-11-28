@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useState } from "react";
-import type { Category } from "@/types/category";
+import type { Category } from "@/app/(pages)/categories/types";
 import {
   CartIcon,
   ChevronDownIcon,
@@ -68,8 +68,8 @@ export default function Navbar({ categories }: { categories: Category[] }) {
             <span className="flex items-center gap-1">
               <MailIcon className="size-3.5" /> support@freshcart.com
             </span>
-            <Link href="/auth" className="hover:text-green-600">Sign In</Link>
-            <Link href="/auth" className="hover:text-green-600">Sign Up</Link>
+            <Link href="/auth/login" className="hover:text-green-600">Sign In</Link>
+            <Link href="/auth/register" className="hover:text-green-600">Sign Up</Link>
           </div>
         </div>
       </div>
@@ -128,7 +128,7 @@ export default function Navbar({ categories }: { categories: Category[] }) {
             <CartIcon />
           </Link>
           <Link
-            href="/auth"
+            href="/auth/login"
             className="hidden items-center gap-2 rounded-full bg-green-600 px-5 py-2.5 text-sm font-semibold text-white hover:bg-green-700 sm:flex"
           >
             <UserIcon className="size-4" /> Sign In
@@ -161,7 +161,7 @@ export default function Navbar({ categories }: { categories: Category[] }) {
             </Link>
           ))}
           <Link
-            href="/auth"
+            href="/auth/login"
             onClick={() => setIsOpen(false)}
             className="block rounded-lg bg-green-600 px-3 py-2 text-center font-semibold text-white"
           >
