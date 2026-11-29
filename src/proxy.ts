@@ -3,7 +3,7 @@ import { NextResponse } from "next/server";
 import type { NextRequest } from "next/server";
 
 // Pages that need the user to be logged in
-const protectedPages = ["/cart", "/wishlist", "/checkout", "/orders", "/profile"];
+const protectedPages = ["/cart", "/wishlist", "/checkout", "/allorders", "/profile"];
 
 
 export async function proxy(request: NextRequest) {
@@ -29,5 +29,5 @@ export async function proxy(request: NextRequest) {
 }
 
 export const config = {
-  matcher: ["/cart", "/wishlist", "/checkout", "/orders", "/profile/:path*", "/auth/:path*"],
+  matcher: ["/cart", "/wishlist", "/checkout", "/allorders", "/profile/:path*", "/auth/:path*"],
 };

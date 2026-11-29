@@ -177,3 +177,16 @@ export const InstagramIcon = (props: IconProps) => (
 export const LinkedinIcon = (props: IconProps) => (
   <Icon {...props} path="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6zM2 9h4v12H2zM4 6a2 2 0 1 0 0-4 2 2 0 0 0 0 4z" />
 );
+export const BookmarkIcon = (props: IconProps) => <Icon {...props} path="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z" />;
+export const InfoIcon = (props: IconProps) => (
+  <Icon {...props} path="M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20zM12 16v-4M12 8h.01" />
+);
+export const CashIcon = (props: IconProps) => (
+  <Icon {...props} path="M3 6h18a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1zM12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM6 12h.01M18 12h.01" />
+);
+export const CalendarIcon = (props: IconProps) => (
+  <Icon {...props} path="M5 4h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2zM16 2v4M8 2v4M3 10h18" />
+);
+export const BagIcon = (props: IconProps) => (
+  <Icon {...props} path="M6 7h12l1 14H5zM9 7V6a3 3 0 0 1 6 0v1" />
+);

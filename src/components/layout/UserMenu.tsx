@@ -15,7 +15,7 @@ import {
 
 const menuLinks = [
   { name: "My Profile", href: "/profile", icon: UserIcon },
-  { name: "My Orders", href: "/orders", icon: BoxIcon },
+  { name: "My Orders", href: "/allorders", icon: BoxIcon },
   { name: "My Wishlist", href: "/wishlist", icon: HeartIcon },
   { name: "Addresses", href: "/profile/address", icon: AddressIcon },
   { name: "Settings", href: "/profile/settings", icon: SettingsIcon },
@@ -42,7 +42,7 @@ export default function UserMenu() {
           {/* Invisible layer: clicking anywhere outside the menu closes it */}
           <button type="button" aria-label="Close menu" onClick={() => setIsOpen(false)} className="fixed inset-0 cursor-default" />
 
-          <div className="absolute end-0 top-full z-10 mt-3 w-64 rounded-2xl border border-gray-100 bg-white py-2 shadow-xl">
+          <div className="absolute inset-e-0 top-full z-10 mt-3 w-64 rounded-2xl border border-gray-100 bg-white py-2 shadow-xl">
             {/* User name and email */}
             <div className="flex items-center gap-3 border-b border-gray-100 px-4 pb-3 pt-2">
               <span className="grid size-10 shrink-0 place-items-center rounded-full bg-green-50 text-green-600">
