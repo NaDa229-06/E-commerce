@@ -1,7 +1,8 @@
 "use client";
 
 import { useState } from "react";
-import { BoltIcon, CartIcon, MinusIcon, PlusIcon, ShareIcon } from "@/components/ui/Icons";
+import { BoltIcon, MinusIcon, PlusIcon, ShareIcon } from "@/components/ui/Icons";
+import AddToCartButton from "@/app/(pages)/cart/_components/AddToCartButton";
 import WishlistButton from "@/app/(pages)/wishlist/_components/WishlistButton";
 
 type Props = {
@@ -48,9 +49,7 @@ export default function AddToCartBox({ productId, price, stock }: Props) {
 
       {/* Buttons */}
       <div className="grid gap-3 sm:grid-cols-2">
-        <button type="button" className="flex items-center justify-center gap-2 rounded-lg bg-green-600 py-3 font-semibold text-white shadow-md hover:bg-green-700">
-          <CartIcon className="size-5" /> Add to Cart
-        </button>
+        <AddToCartButton productId={productId} quantity={quantity} variant="big" />
         <button type="button" className="flex items-center justify-center gap-2 rounded-lg bg-gray-900 py-3 font-semibold text-white hover:bg-gray-800">
           <BoltIcon className="size-5" /> Buy Now
         </button>

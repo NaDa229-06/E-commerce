@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useState } from "react";
 import UserMenu from "./UserMenu";
 import { useWishlist } from "@/app/(pages)/wishlist/_hooks/useWishlist";
+import { useCart } from "@/app/(pages)/cart/_hooks/useCart";
 import type { Category } from "@/app/(pages)/categories/types";
 import {
   CartIcon,
@@ -58,6 +59,8 @@ export default function Navbar({ categories }: { categories: Category[] }) {
   // Same wishlist data as the hearts and the Wishlist page (TanStack Query shares it)
   const { data: wishlist } = useWishlist();
   const wishlistCount = isLoggedIn ? (wishlist?.length ?? 0) : 0;
+  const { data: cart } = useCart();
+  const cartCount = isLoggedIn ? (cart?.numOfCartItems ?? 0) : 0;
 
   return (
     <header className="sticky top-0 z-50 bg-white shadow-sm">
@@ -155,8 +158,14 @@ export default function Navbar({ categories }: { categories: Category[] }) {
               </span>
             )}
           </Link>
-          <Link href="/cart" aria-label="Cart" className="text-gray-600 hover:text-green-600">
+          <Link href="/cart" aria-label="Cart" className="relative text-gray-600 hover:text-green-600">
             <CartIcon />
+            {/* Green badge with the number of products in the cart */}
+            {cartCount > 0 && (
+              <span className="absolute -end-2 -top-2 grid size-4.5 place-items-center rounded-full bg-green-600 text-[10px] font-bold text-white ring-2 ring-white">
+                {cartCount}
+              </span>
+            )}
           </Link>
           {isLoggedIn && <UserMenu />}
           {isGuest && (

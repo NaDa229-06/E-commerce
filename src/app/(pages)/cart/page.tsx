@@ -1,7 +1,9 @@
+import type { Metadata } from "next";
+import CartContent from "./_components/CartContent";
+
+export const metadata: Metadata = { title: "Shopping Cart" };
+
+
 export default function CartPage() {
-  return (
-    <section className="container py-10">
-      <h1 className="text-3xl font-bold text-gray-800">Shopping Cart</h1>
-    </section>
-  );
+  return <CartContent />;
 }

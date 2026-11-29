@@ -3,7 +3,8 @@
 import Image from "next/image";
 import Link from "next/link";
 import Loading from "@/app/loading";
-import { ArrowLeftIcon, CartIcon, HeartIcon, TrashIcon } from "@/components/ui/Icons";
+import { ArrowLeftIcon, HeartIcon, TrashIcon } from "@/components/ui/Icons";
+import AddToCartButton from "@/app/(pages)/cart/_components/AddToCartButton";
 import { useToggleWishlist, useWishlist } from "../_hooks/useWishlist";
 
 export default function WishlistContent() {
@@ -92,10 +93,7 @@ export default function WishlistContent() {
                       </td>
                       <td className="px-8 py-6">
                         <div className="flex items-center justify-center gap-3">
-                          {/* Add to Cart: design only for now (we connect it when we build the cart) */}
-                          <button type="button" className="flex items-center gap-2 rounded-xl bg-green-600 px-5 py-3 font-semibold text-white hover:bg-green-700">
-                            <CartIcon className="size-5" /> Add to Cart
-                          </button>
+                          <AddToCartButton productId={product._id} variant="button" />
                           <button
                             type="button"
                             aria-label="Remove from wishlist"

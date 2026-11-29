@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
-import { CompareIcon, EyeIcon, PlusIcon } from "@/components/ui/Icons";
+import { CompareIcon, EyeIcon } from "@/components/ui/Icons";
+import AddToCartButton from "@/app/(pages)/cart/_components/AddToCartButton";
 import WishlistButton from "@/app/(pages)/wishlist/_components/WishlistButton";
 import type { Product } from "@/app/(pages)/products/types";
 
@@ -66,9 +67,7 @@ export default function ProductCard({ product }: { product: Product }) {
             <p className={`font-bold ${hasDiscount ? "text-green-600" : "text-gray-800"}`}>{finalPrice} EGP</p>
             {hasDiscount && <p className="text-xs text-gray-400 line-through">{product.price} EGP</p>}
           </div>
-          <button type="button" aria-label="Add to cart" className="grid size-10 place-items-center rounded-full bg-green-600 text-white hover:bg-green-700">
-            <PlusIcon />
-          </button>
+          <AddToCartButton productId={product._id} />
         </div>
       </div>
     </div>
