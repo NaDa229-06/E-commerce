@@ -1,7 +1,9 @@
 "use client";
 
+import { signOut, useSession } from "next-auth/react";
 import Link from "next/link";
 import { useState } from "react";
+import UserMenu from "./UserMenu";
 import type { Category } from "@/app/(pages)/categories/types";
 import {
   CartIcon,
@@ -14,6 +16,7 @@ import {
   MenuIcon,
   PhoneIcon,
   SearchIcon,
+  SignOutIcon,
   TruckIcon,
   UserIcon,
 } from "@/components/ui/Icons";
@@ -47,6 +50,10 @@ function SearchBar() {
 
 export default function Navbar({ categories }: { categories: Category[] }) {
   const [isOpen, setIsOpen] = useState(false);
+  // status: "loading" (still checking) | "authenticated" (logged in) | "unauthenticated"
+  const { data: session, status } = useSession();
+  const isLoggedIn = status === "authenticated";
+  const isGuest = status === "unauthenticated";
 
   return (
     <header className="sticky top-0 z-50 bg-white shadow-sm">
@@ -68,8 +75,22 @@ export default function Navbar({ categories }: { categories: Category[] }) {
             <span className="flex items-center gap-1">
               <MailIcon className="size-3.5" /> support@freshcart.com
             </span>
-            <Link href="/auth/login" className="hover:text-green-600">Sign In</Link>
-            <Link href="/auth/register" className="hover:text-green-600">Sign Up</Link>
+            {isLoggedIn && (
+              <>
+                <Link href="/profile" className="flex items-center gap-1 hover:text-green-600">
+                  <UserIcon className="size-3.5" /> {session.user.name}
+                </Link>
+                <button type="button" onClick={() => signOut({ callbackUrl: "/" })} className="flex items-center gap-1 hover:text-green-600">
+                  <SignOutIcon className="size-3.5" /> Sign Out
+                </button>
+              </>
+            )}
+            {isGuest && (
+              <>
+                <Link href="/auth/login" className="hover:text-green-600">Sign In</Link>
+                <Link href="/auth/register" className="hover:text-green-600">Sign Up</Link>
+              </>
+            )}
           </div>
         </div>
       </div>
@@ -127,12 +148,15 @@ export default function Navbar({ categories }: { categories: Category[] }) {
           <Link href="/cart" aria-label="Cart" className="text-gray-600 hover:text-green-600">
             <CartIcon />
           </Link>
-          <Link
-            href="/auth/login"
-            className="hidden items-center gap-2 rounded-full bg-green-600 px-5 py-2.5 text-sm font-semibold text-white hover:bg-green-700 sm:flex"
-          >
-            <UserIcon className="size-4" /> Sign In
-          </Link>
+          {isLoggedIn && <UserMenu />}
+          {isGuest && (
+            <Link
+              href="/auth/login"
+              className="hidden items-center gap-2 rounded-full bg-green-600 px-5 py-2.5 text-sm font-semibold text-white hover:bg-green-700 sm:flex"
+            >
+              <UserIcon className="size-4" /> Sign In
+            </Link>
+          )}
           <button
             type="button"
             aria-label="Menu"
@@ -160,13 +184,24 @@ export default function Navbar({ categories }: { categories: Category[] }) {
               {link.name}
             </Link>
           ))}
-          <Link
-            href="/auth/login"
-            onClick={() => setIsOpen(false)}
-            className="block rounded-lg bg-green-600 px-3 py-2 text-center font-semibold text-white"
-          >
-            Sign In
-          </Link>
+          {isLoggedIn && (
+            <button
+              type="button"
+              onClick={() => signOut({ callbackUrl: "/" })}
+              className="block w-full rounded-lg border border-red-200 px-3 py-2 text-center font-semibold text-red-600"
+            >
+              Sign Out
+            </button>
+          )}
+          {isGuest && (
+            <Link
+              href="/auth/login"
+              onClick={() => setIsOpen(false)}
+              className="block rounded-lg bg-green-600 px-3 py-2 text-center font-semibold text-white"
+            >
+              Sign In
+            </Link>
+          )}
         </div>
       )}
     </header>
