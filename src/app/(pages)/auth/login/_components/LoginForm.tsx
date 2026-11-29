@@ -4,13 +4,15 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { signIn } from "next-auth/react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
+import { useState } from "react";
 import { useForm } from "react-hook-form";
 import { toast } from "react-toastify";
-import { FacebookIcon, GoogleIcon, LockIcon, MailIcon, ShieldIcon, StarIcon, UsersIcon } from "@/components/ui/Icons";
+import { EyeIcon, EyeOffIcon, FacebookIcon, GoogleIcon, LockIcon, MailIcon, ShieldIcon, StarIcon, UsersIcon } from "@/components/ui/Icons";
 import { loginScheme, loginSchemeType } from "../../scheme/login.scheme";
 
 export default function LoginForm() {
   const router = useRouter();
+  const [showPassword, setShowPassword] = useState(false);
 
   const {
     register,
@@ -89,13 +91,22 @@ export default function LoginForm() {
             <LockIcon className="absolute left-4 top-1/2 size-4 -translate-y-1/2 text-gray-400" />
             <input
               id="password"
-              type="password"
+              type={showPassword ? "text" : "password"}
               placeholder="Enter your password"
               {...register("password")}
-              className={`w-full rounded-xl border-2 py-3 pl-11 pr-4 outline-none focus:border-green-500 ${
+              className={`w-full rounded-xl border-2 py-3 pl-11 pr-12 outline-none focus:border-green-500 ${
                 errors.password ? "border-red-400" : "border-gray-200"
               }`}
             />
+            {/* Eye button: show / hide the password */}
+            <button
+              type="button"
+              aria-label="Show or hide password"
+              onClick={() => setShowPassword(!showPassword)}
+              className="absolute right-4 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-600"
+            >
+              {showPassword ? <EyeOffIcon className="size-5" /> : <EyeIcon className="size-5" />}
+            </button>
           </div>
           {errors.password && <p className="mt-1 text-sm text-red-500">{errors.password.message}</p>}
         </div>

@@ -44,10 +44,15 @@ export const authOptions: NextAuthOptions = {
 
   callbacks: {
     // Runs after login: save the user id and the token inside the (encrypted) JWT cookie
-    jwt: ({ token, user }) => {
+    jwt: ({ token, user, trigger, session }) => {
       if (user) {
         token.id = user.id;
         token.token = user.token;
+      }
+      // Runs when we call update({ name, email }) after editing the profile in Settings
+      if (trigger === "update") {
+        if (session?.name) token.name = session.name;
+        if (session?.email) token.email = session.email;
       }
       return token;
     },

@@ -137,3 +137,9 @@ export const CityIcon = (props: IconProps) => (
 export const KeyIcon = (props: IconProps) => (
   <Icon {...props} path="M15 7a4 4 0 1 1-3.9 4.9L3 20v-3h3v-3h3l2.1-2.1A4 4 0 0 1 15 7zM16 9h.01" />
 );
+export const EyeOffIcon = (props: IconProps) => (
+  <Icon {...props} path="M3 3l18 18M10.6 10.6a2 2 0 0 0 2.8 2.8M9.9 5.1A9.8 9.8 0 0 1 12 5c6.5 0 10 7 10 7a17 17 0 0 1-3.2 4M6.6 6.6C3.9 8.4 2 12 2 12s3.5 7 10 7a9.7 9.7 0 0 0 5.4-1.6" />
+);
+export const SaveIcon = (props: IconProps) => (
+  <Icon {...props} path="M5 3h11l3 3v13a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2zM7 3v5h8V3M7 21v-7h10v7" />
+);

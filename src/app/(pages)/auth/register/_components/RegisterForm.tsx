@@ -3,9 +3,10 @@
 import { zodResolver } from "@hookform/resolvers/zod";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
+import { useState } from "react";
 import { useForm, useWatch } from "react-hook-form";
 import { toast } from "react-toastify";
-import { FacebookIcon, GoogleIcon, UserPlusIcon } from "@/components/ui/Icons";
+import { EyeIcon, EyeOffIcon, FacebookIcon, GoogleIcon, UserPlusIcon } from "@/components/ui/Icons";
 import { signUp } from "../../_api/register";
 import { registerScheme, registerSchemeType } from "../../scheme/register.scheme";
 
@@ -35,6 +36,8 @@ const strengthLevels = [
 
 export default function RegisterForm() {
   const router = useRouter();
+  // Which password inputs are showing their text (the eye button)
+  const [visible, setVisible] = useState<Record<string, boolean>>({});
 
   const {
     register,
@@ -89,15 +92,28 @@ export default function RegisterForm() {
               {input.label}
               <span className="text-red-500">*</span>
             </label>
-            <input
-              id={input.name}
-              type={input.type}
-              placeholder={input.placeholder}
-              {...register(input.name)}
-              className={`w-full rounded-lg border px-4 py-2.5 outline-none focus:border-green-500 focus:ring-2 focus:ring-green-100 ${
-                errors[input.name] ? "border-red-400" : "border-gray-200"
-              }`}
-            />
+            <div className="relative">
+              <input
+                id={input.name}
+                type={input.type === "password" && visible[input.name] ? "text" : input.type}
+                placeholder={input.placeholder}
+                {...register(input.name)}
+                className={`w-full rounded-lg border px-4 py-2.5 outline-none focus:border-green-500 focus:ring-2 focus:ring-green-100 ${
+                  input.type === "password" ? "pr-12" : ""
+                } ${errors[input.name] ? "border-red-400" : "border-gray-200"}`}
+              />
+              {/* Eye button: only on the password inputs */}
+              {input.type === "password" && (
+                <button
+                  type="button"
+                  aria-label="Show or hide password"
+                  onClick={() => setVisible({ ...visible, [input.name]: !visible[input.name] })}
+                  className="absolute right-4 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-600"
+                >
+                  {visible[input.name] ? <EyeOffIcon className="size-5" /> : <EyeIcon className="size-5" />}
+                </button>
+              )}
+            </div>
 
             {/* Password strength bar (only under the password input) */}
             {input.name === "password" && (
