@@ -2,8 +2,8 @@
 
 import { useState } from "react";
 import { BoxIcon, CheckIcon, ReturnIcon, ShieldIcon, StarIcon, TruckIcon } from "@/components/ui/Icons";
-import Stars from "@/components/ui/Stars";
 import type { Product } from "@/app/(pages)/products/types";
+import ReviewsTab from "./ReviewsTab";
 
 const keyFeatures = ["Premium Quality Product", "100% Authentic Guarantee", "Fast & Secure Packaging", "Quality Tested"];
 const shippingInfo = [
@@ -48,7 +48,7 @@ export default function ProductTabs({ product }: { product: Product }) {
 
       <div className="p-6">
         {activeTab === "details" && <DetailsTab product={product} />}
-        {activeTab === "reviews" && <ReviewsTab product={product} />}
+        {activeTab === "reviews" && <ReviewsTab productId={product._id} />}
         {activeTab === "shipping" && <ShippingTab />}
       </div>
     </div>
@@ -86,46 +86,6 @@ function DetailsTab({ product }: { product: Product }) {
             </p>
           ))}
         </div>
-      </div>
-    </div>
-  );
-}
-
-function ReviewsTab({ product }: { product: Product }) {
-  const reviews = product.reviews ?? [];
-
-  return (
-    <div>
-      <div className="flex flex-col gap-8 border-b border-gray-100 pb-8 md:flex-row md:items-center">
-        <div className="text-center md:w-48">
-          <p className="text-5xl font-bold text-gray-800">{product.ratingsAverage}</p>
-          <div className="mt-2 flex justify-center">
-            <Stars rating={product.ratingsAverage} />
-          </div>
-          <p className="mt-1 text-sm text-gray-500">Based on {product.ratingsQuantity} reviews</p>
-        </div>
-
-        {/* How many reviews gave 5 stars, 4 stars, ... */}
-        <div className="flex-1 space-y-3">
-          {[5, 4, 3, 2, 1].map((star) => {
-            const count = reviews.filter((review) => review.rating === star).length;
-            const percent = reviews.length ? Math.round((count / reviews.length) * 100) : 0;
-            return (
-              <div key={star} className="flex items-center gap-3 text-sm text-gray-600">
-                <span className="w-12">{star} star</span>
-                <div className="h-2 flex-1 rounded-full bg-gray-200">
-                  <div className="h-2 rounded-full bg-amber-400" style={{ width: `${percent}%` }} />
-                </div>
-                <span className="w-10 text-end">{percent}%</span>
-              </div>
-            );
-          })}
-        </div>
-      </div>
-
-      <div className="py-10 text-center text-gray-500">
-        <StarIcon className="mx-auto size-10 text-gray-300" />
-        <p className="mt-2">Customer reviews will be displayed here.</p>
       </div>
     </div>
   );

@@ -11,9 +11,10 @@ declare module "next-auth" {
     token: string;
   }
 
-  // What useSession / getServerSession give us (for now we only use the name)
+  // What useSession / getServerSession give us
   interface Session {
     user: {
+      id: string;
       name: string;
     } & DefaultSession["user"];
   }

@@ -137,8 +137,8 @@ export default function RegisterForm() {
             <input type="checkbox" {...register("terms")} className="size-4 accent-green-600" />
             <span>
               I agree to the{" "}
-              <Link href="#" className="text-green-600 hover:underline">Terms of Service</Link> and{" "}
-              <Link href="#" className="text-green-600 hover:underline">Privacy Policy</Link>
+              <Link href="/terms" className="text-green-600 hover:underline">Terms of Service</Link> and{" "}
+              <Link href="/privacy" className="text-green-600 hover:underline">Privacy Policy</Link>
               <span className="text-red-500"> *</span>
             </span>
           </label>

@@ -29,7 +29,7 @@ const columns = [
   {
     title: "Support",
     links: [
-      { name: "Contact Us", href: "#" },
+      { name: "Contact Us", href: "/contact" },
       { name: "Help Center", href: "#" },
       { name: "Shipping Info", href: "#" },
       { name: "Returns & Refunds", href: "#" },
@@ -38,8 +38,8 @@ const columns = [
   {
     title: "Legal",
     links: [
-      { name: "Privacy Policy", href: "#" },
-      { name: "Terms of Service", href: "#" },
+      { name: "Privacy Policy", href: "/privacy" },
+      { name: "Terms of Service", href: "/terms" },
       { name: "Cookie Policy", href: "#" },
     ],
   },

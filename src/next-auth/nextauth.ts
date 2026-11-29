@@ -57,10 +57,11 @@ export const authOptions: NextAuthOptions = {
       return token;
     },
 
-    // What the website can read with useSession / getServerSession: only the name for now
+    // What the website can read with useSession / getServerSession: the name and the user id
     session: ({ session, token }) => {
       if (token) {
         session.user.name = token.name as string;
+        session.user.id = token.id; // we need it to know which reviews are mine
       }
       return session;
     },

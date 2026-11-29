@@ -143,3 +143,37 @@ export const EyeOffIcon = (props: IconProps) => (
 export const SaveIcon = (props: IconProps) => (
   <Icon {...props} path="M5 3h11l3 3v13a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2zM7 3v5h8V3M7 21v-7h10v7" />
 );
+export const DatabaseIcon = (props: IconProps) => (
+  <Icon {...props} path="M12 8c4.4 0 8-1.3 8-3s-3.6-3-8-3-8 1.3-8 3 3.6 3 8 3zM4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3" />
+);
+export const ClockIcon = (props: IconProps) => (
+  <Icon {...props} path="M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20zM12 6v6l4 2" />
+);
+export const CookieIcon = (props: IconProps) => (
+  <Icon {...props} path="M12 2a10 10 0 1 0 10 10 4 4 0 0 1-5-5 4 4 0 0 1-5-5zM8.5 8.5v.01M16 15.5v.01M12 12v.01M11 17v.01M7 14v.01" />
+);
+export const CardIcon = (props: IconProps) => (
+  <Icon {...props} path="M3 5h18a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1zM2 10h20M6 15h4" />
+);
+export const FileTextIcon = (props: IconProps) => (
+  <Icon {...props} path="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8zM14 2v6h6M16 13H8M16 17H8M10 9H8" />
+);
+export const IdCardIcon = (props: IconProps) => (
+  <Icon {...props} path="M3 4h18a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1zM9 12a2 2 0 1 0 0-4 2 2 0 0 0 0 4zM5.5 16a3.5 3.5 0 0 1 7 0M15 9h3M15 13h3" />
+);
+export const SendIcon = (props: IconProps) => <Icon {...props} path="M22 2L11 13M22 2l-7 20-4-9-9-4z" />;
+export const HelpIcon = (props: IconProps) => (
+  <Icon {...props} path="M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20zM9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3M12 17h.01" />
+);
+export const FacebookLineIcon = (props: IconProps) => (
+  <Icon {...props} path="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z" />
+);
+export const TwitterIcon = (props: IconProps) => (
+  <Icon {...props} path="M23 3a10.9 10.9 0 0 1-3.1 1.5 4.5 4.5 0 0 0-7.9 3v1A10.7 10.7 0 0 1 3 4s-4 9 5 13a11.6 11.6 0 0 1-7 2c9 5 20 0 20-11.5a4.5 4.5 0 0 0-.1-.8A7.7 7.7 0 0 0 23 3z" />
+);
+export const InstagramIcon = (props: IconProps) => (
+  <Icon {...props} path="M7 2h10a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5H7a5 5 0 0 1-5-5V7a5 5 0 0 1 5-5zM16 11.4A4 4 0 1 1 12.6 8 4 4 0 0 1 16 11.4zM17.5 6.5h.01" />
+);
+export const LinkedinIcon = (props: IconProps) => (
+  <Icon {...props} path="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6zM2 9h4v12H2zM4 6a2 2 0 1 0 0-4 2 2 0 0 0 0 4z" />
+);
