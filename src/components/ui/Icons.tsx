@@ -134,3 +134,6 @@ export const TrashIcon = (props: IconProps) => (
 export const CityIcon = (props: IconProps) => (
   <Icon {...props} path="M3 21h18M5 21V7l6-3v17M11 21V9h8v12M8 9v.01M8 13v.01M8 17v.01M14 13h2M14 17h2" />
 );
+export const KeyIcon = (props: IconProps) => (
+  <Icon {...props} path="M15 7a4 4 0 1 1-3.9 4.9L3 20v-3h3v-3h3l2.1-2.1A4 4 0 0 1 15 7zM16 9h.01" />
+);

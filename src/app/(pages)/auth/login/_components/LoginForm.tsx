@@ -83,7 +83,7 @@ export default function LoginForm() {
         <div>
           <div className="mb-2 flex items-center justify-between">
             <label htmlFor="password" className="text-sm font-semibold text-gray-700">Password</label>
-            <Link href="#" className="text-sm text-green-600 hover:underline">Forgot Password?</Link>
+            <Link href="/auth/forgot-password" className="text-sm text-green-600 hover:underline">Forgot Password?</Link>
           </div>
           <div className="relative">
             <LockIcon className="absolute left-4 top-1/2 size-4 -translate-y-1/2 text-gray-400" />
