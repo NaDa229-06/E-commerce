@@ -4,6 +4,7 @@ import { signOut, useSession } from "next-auth/react";
 import Link from "next/link";
 import { useState } from "react";
 import UserMenu from "./UserMenu";
+import { useWishlist } from "@/app/(pages)/wishlist/_hooks/useWishlist";
 import type { Category } from "@/app/(pages)/categories/types";
 import {
   CartIcon,
@@ -54,6 +55,9 @@ export default function Navbar({ categories }: { categories: Category[] }) {
   const { data: session, status } = useSession();
   const isLoggedIn = status === "authenticated";
   const isGuest = status === "unauthenticated";
+  // Same wishlist data as the hearts and the Wishlist page (TanStack Query shares it)
+  const { data: wishlist } = useWishlist();
+  const wishlistCount = isLoggedIn ? (wishlist?.length ?? 0) : 0;
 
   return (
     <header className="sticky top-0 z-50 bg-white shadow-sm">
@@ -142,8 +146,14 @@ export default function Navbar({ categories }: { categories: Category[] }) {
               Support <br /> <b className="text-gray-800">24/7 Help</b>
             </span>
           </div>
-          <Link href="/wishlist" aria-label="Wishlist" className="text-gray-600 hover:text-green-600">
+          <Link href="/wishlist" aria-label="Wishlist" className="relative text-gray-600 hover:text-green-600">
             <HeartIcon />
+            {/* Red badge with the number of products in the wishlist */}
+            {wishlistCount > 0 && (
+              <span className="absolute -end-2 -top-2 grid size-4.5 place-items-center rounded-full bg-red-500 text-[10px] font-bold text-white ring-2 ring-white">
+                {wishlistCount}
+              </span>
+            )}
           </Link>
           <Link href="/cart" aria-label="Cart" className="text-gray-600 hover:text-green-600">
             <CartIcon />

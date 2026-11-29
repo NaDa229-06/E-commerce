@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
-import { CompareIcon, EyeIcon, HeartIcon, PlusIcon } from "@/components/ui/Icons";
+import { CompareIcon, EyeIcon, PlusIcon } from "@/components/ui/Icons";
+import WishlistButton from "@/app/(pages)/wishlist/_components/WishlistButton";
 import type { Product } from "@/app/(pages)/products/types";
 
 export default function ProductCard({ product }: { product: Product }) {
@@ -33,9 +34,7 @@ export default function ProductCard({ product }: { product: Product }) {
         )}
 
         <div className="absolute inset-e-3 top-3 flex flex-col gap-2">
-          <button type="button" aria-label="Add to wishlist" className="grid size-8 place-items-center rounded-full bg-white text-gray-600 shadow hover:text-green-600">
-            <HeartIcon className="size-4" />
-          </button>
+          <WishlistButton productId={product._id} />
           <button type="button" aria-label="Compare" className="grid size-8 place-items-center rounded-full bg-white text-gray-600 shadow hover:text-green-600">
             <CompareIcon className="size-4" />
           </button>

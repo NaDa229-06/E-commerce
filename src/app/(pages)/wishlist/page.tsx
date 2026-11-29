@@ -1,7 +1,9 @@
+import type { Metadata } from "next";
+import WishlistContent from "./_components/WishlistContent";
+
+export const metadata: Metadata = { title: "Wishlist" };
+
+// The page stays a server component; the list itself is a client component (useQuery)
 export default function WishlistPage() {
-  return (
-    <section className="container py-10">
-      <h1 className="text-3xl font-bold text-gray-800">Wishlist</h1>
-    </section>
-  );
+  return <WishlistContent />;
 }

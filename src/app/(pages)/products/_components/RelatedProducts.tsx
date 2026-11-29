@@ -31,7 +31,7 @@ export default function RelatedProducts({ products }: { products: Product[] }) {
         </div>
       </div>
 
-      <div ref={sliderRef} className="flex gap-4 overflow-x-auto pb-2 [scrollbar-width:none]">
+      <div ref={sliderRef} className="flex gap-4 overflow-x-auto pb-2 scrollbar-none">
         {products.map((product) => (
           <div key={product._id} className="w-56 shrink-0">
             <ProductCard product={product} />

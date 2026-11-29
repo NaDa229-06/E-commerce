@@ -4,6 +4,7 @@ import { ToastContainer } from "react-toastify";
 import Footer from "@/components/layout/Footer";
 import Navbar from "@/components/layout/Navbar";
 import AuthProvider from "@/providers/AuthProvider";
+import QueryProvider from "@/providers/QueryProvider";
 import { getCategories } from "@/app/(pages)/categories/_api/getCategories";
 import "./globals.css";
 
@@ -22,11 +23,14 @@ export default async function RootLayout({ children }: { children: React.ReactNo
       <body suppressHydrationWarning className={`${geist.className} flex min-h-screen flex-col antialiased`}>
         {/* AuthProvider lets every page and component know who is logged in */}
         <AuthProvider>
-          <Navbar categories={categories} />
-          <main className="flex-1">{children}</main>
-          <Footer />
-          {/* Shows the toast messages (example: "Account created successfully") */}
-          <ToastContainer position="top-right" autoClose={3000} />
+          {/* QueryProvider lets client components use useQuery / useMutation */}
+          <QueryProvider>
+            <Navbar categories={categories} />
+            <main className="flex-1">{children}</main>
+            <Footer />
+            {/* Shows the toast messages (example: "Account created successfully") */}
+            <ToastContainer position="top-right" autoClose={3000} />
+          </QueryProvider>
         </AuthProvider>
       </body>
     </html>

@@ -1,14 +1,16 @@
 "use client";
 
 import { useState } from "react";
-import { BoltIcon, CartIcon, HeartIcon, MinusIcon, PlusIcon, ShareIcon } from "@/components/ui/Icons";
+import { BoltIcon, CartIcon, MinusIcon, PlusIcon, ShareIcon } from "@/components/ui/Icons";
+import WishlistButton from "@/app/(pages)/wishlist/_components/WishlistButton";
 
 type Props = {
+  productId: string;
   price: number;
   stock: number;
 };
 
-export default function AddToCartBox({ price, stock }: Props) {
+export default function AddToCartBox({ productId, price, stock }: Props) {
   const [quantity, setQuantity] = useState(1);
 
   function increase() {
@@ -54,9 +56,7 @@ export default function AddToCartBox({ price, stock }: Props) {
         </button>
       </div>
       <div className="flex gap-3">
-        <button type="button" className="flex flex-1 items-center justify-center gap-2 rounded-lg border border-gray-200 py-3 text-gray-700 hover:border-green-600 hover:text-green-600">
-          <HeartIcon className="size-4" /> Add to Wishlist
-        </button>
+        <WishlistButton productId={productId} full />
         <button type="button" aria-label="Share" className="rounded-lg border border-gray-200 px-4 text-gray-700 hover:text-green-600">
           <ShareIcon className="size-4" />
         </button>

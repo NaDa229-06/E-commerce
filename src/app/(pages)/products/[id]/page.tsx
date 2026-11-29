@@ -98,7 +98,7 @@ export default async function ProductDetailsPage({ params }: Props) {
           <p className="mt-5 border-t border-gray-100 pt-5 text-gray-600">{product.description}</p>
 
           <div className="mt-5">
-            <AddToCartBox price={finalPrice} stock={product.quantity} />
+            <AddToCartBox productId={product._id} price={finalPrice} stock={product.quantity} />
           </div>
 
           <div className="mt-6 grid gap-4 border-t border-gray-100 pt-5 sm:grid-cols-3">
