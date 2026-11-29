@@ -3,7 +3,7 @@ import SectionTitle from "@/components/ui/SectionTitle";
 import { getProducts } from "@/app/(pages)/products/_api/getProducts";
 
 export default async function FeaturedProducts() {
-  const products = await getProducts();
+  const products = (await getProducts()).slice(0, 40); // the first 40 products only
 
   return (
     <section className="container py-10">

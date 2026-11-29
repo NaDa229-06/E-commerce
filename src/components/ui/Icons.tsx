@@ -190,3 +190,7 @@ export const CalendarIcon = (props: IconProps) => (
 export const BagIcon = (props: IconProps) => (
   <Icon {...props} path="M6 7h12l1 14H5zM9 7V6a3 3 0 0 1 6 0v1" />
 );
+export const AppleIcon = (props: IconProps) => (
+  <Icon {...props} path="M16 13c0-2 1.6-3 1.7-3a3.7 3.7 0 0 0-2.9-1.6c-1.2-.1-2.4.7-3 .7s-1.6-.7-2.6-.7A3.9 3.9 0 0 0 6 10.4c-1.4 2.4-.4 6 1 8 .7 1 1.5 2 2.5 2s1.4-.6 2.5-.6 1.5.6 2.5.6 1.7-1 2.4-2a8 8 0 0 0 1.1-2.2A3.4 3.4 0 0 1 16 13zM14.3 6.5A3.4 3.4 0 0 0 15 4a3.5 3.5 0 0 0-2.3 1.2 3.2 3.2 0 0 0-.8 2.4 2.9 2.9 0 0 0 2.4-1.1z" />
+);
+export const PlayIcon = (props: IconProps) => <Icon {...props} path="M5 3l14 9-14 9z" />;

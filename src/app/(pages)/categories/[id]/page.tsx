@@ -1,3 +1,5 @@
+import { Suspense } from "react";
+import Loading from "@/app/loading";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -13,7 +15,16 @@ type Props = {
   params: Promise<{ id: string }>;
 };
 
-export default async function CategoryDetailsPage({ params }: Props) {
+// The page reads the URL (params), so the content loads inside Suspense (spinner first)
+export default function CategoryDetailsPage({ params }: Props) {
+  return (
+    <Suspense fallback={<Loading text="Loading category..." />}>
+      <CategoryDetailsContent params={params} />
+    </Suspense>
+  );
+}
+
+async function CategoryDetailsContent({ params }: Props) {
   // Read the category id from the URL (example: /categories/123)
   const { id } = await params;
 

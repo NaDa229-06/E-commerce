@@ -1,3 +1,5 @@
+import { Suspense } from "react";
+import Loading from "@/app/loading";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import AddToCartBox from "@/app/(pages)/products/_components/AddToCartBox";
@@ -23,7 +25,16 @@ type Props = {
   params: Promise<{ id: string }>;
 };
 
-export default async function ProductDetailsPage({ params }: Props) {
+// The page reads the URL (params), so the content loads inside Suspense (spinner first)
+export default function ProductDetailsPage({ params }: Props) {
+  return (
+    <Suspense fallback={<Loading text="Loading product..." />}>
+      <ProductDetailsContent params={params} />
+    </Suspense>
+  );
+}
+
+async function ProductDetailsContent({ params }: Props) {
   // Read the product id from the URL (example: /products/123)
   const { id } = await params;
   // If the id is wrong, the API fails → show the "Not Found" page instead of an error

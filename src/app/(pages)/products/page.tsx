@@ -1,3 +1,5 @@
+import { Suspense } from "react";
+import Loading from "@/app/loading";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
@@ -16,12 +18,22 @@ export const metadata: Metadata = { title: "All Products" };
 export const instant = false;
 
 type Props = {
-  searchParams: Promise<{ category?: string; subcategory?: string; brand?: string }>;
+  searchParams: Promise<{ category?: string; subcategory?: string; brand?: string; q?: string }>;
 };
 
-export default async function ProductsPage({ searchParams }: Props) {
-  // Read the filters from the URL
-  const { category: categoryId, subcategory: subcategoryId, brand: brandId } = await searchParams;
+// The page reads the URL (searchParams), so the content loads inside Suspense (spinner first)
+export default function ProductsPage({ searchParams }: Props) {
+  return (
+    <Suspense fallback={<Loading text="Loading products..." />}>
+      <ProductsContent searchParams={searchParams} />
+    </Suspense>
+  );
+}
+
+async function ProductsContent({ searchParams }: Props) {
+  // Read the filters from the URL (q = the word from the Navbar search)
+  const { category: categoryId, subcategory: subcategoryId, brand: brandId, q } = await searchParams;
+  const search = q?.trim() ?? "";
 
   // Find the names and images of the selected filters
   const category = categoryId ? (await getCategories()).find((item) => item._id === categoryId) : undefined;
@@ -36,7 +48,18 @@ export default async function ProductsPage({ searchParams }: Props) {
   if (subcategoryId && !subcategory) notFound();
   if (brandId && !brand) notFound();
 
-  const products = await getProducts({ category: categoryId, subcategory: subcategoryId, brand: brandId });
+  const allProducts = await getProducts({ category: categoryId, subcategory: subcategoryId, brand: brandId });
+
+  // Search: keep the products whose name, category or brand has the searched word
+  const word = search.toLowerCase();
+  const products = word
+    ? allProducts.filter(
+        (product) =>
+          product.title.toLowerCase().includes(word) ||
+          product.category?.name.toLowerCase().includes(word) ||
+          product.brand?.name.toLowerCase().includes(word),
+      )
+    : allProducts;
 
   // Header text: changes depending on the filter
   let title = "All Products";
@@ -57,12 +80,17 @@ export default async function ProductsPage({ searchParams }: Props) {
     subtitle = `Shop ${brand.name} products`;
     parent = { name: "Brands", href: "/brands" };
   }
+  if (search) {
+    title = `Search results for "${search}"`;
+    subtitle = `${products.length} products found`;
+  }
 
   // The chips under "Active Filters". "removeHref" is where the × button goes.
   const activeFilters = [];
   if (category) activeFilters.push({ name: category.name, removeHref: "/products" });
   if (subcategory) activeFilters.push({ name: subcategory.name, removeHref: `/products?category=${categoryId}` });
   if (brand) activeFilters.push({ name: brand.name, removeHref: "/products" });
+  if (search) activeFilters.push({ name: `"${search}"`, removeHref: "/products" });
 
   return (
     <>

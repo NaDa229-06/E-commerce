@@ -1,4 +1,3 @@
-import AppPromo from "@/app/(pages)/(home)/_components/AppPromo";
 import CategoriesSection from "@/app/(pages)/(home)/_components/CategoriesSection";
 import FeaturedProducts from "@/app/(pages)/(home)/_components/FeaturedProducts";
 import Features from "@/app/(pages)/(home)/_components/Features";
@@ -15,7 +14,6 @@ export default function HomePage() {
       <OffersSection />
       <FeaturedProducts />
       <Newsletter />
-      <AppPromo />
     </>
   );
 }

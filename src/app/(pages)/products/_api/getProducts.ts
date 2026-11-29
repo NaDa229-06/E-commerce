@@ -20,9 +20,21 @@ export async function getProducts(filters: ProductFilters = {}): Promise<Product
   if (filters.subcategory) params.append("subcategory[in]", filters.subcategory);
   if (filters.brand) params.append("brand", filters.brand);
 
-  const response = await fetch(`${API_URL}/products?${params}`);
-  if (!response.ok) throw new Error("Failed to fetch products");
+  // Route sends max 50 products per page, so we keep asking for the next page until we have them all
+  params.append("limit", "50");
+  const allProducts: Product[] = [];
+  let page = 1;
+  let numberOfPages = 1;
 
-  const result = await response.json();
-  return result.data;
+  while (page <= numberOfPages) {
+    const response = await fetch(`${API_URL}/products?${params}&page=${page}`);
+    if (!response.ok) throw new Error("Failed to fetch products");
+
+    const result = await response.json();
+    allProducts.push(...result.data);
+    numberOfPages = result.metadata.numberOfPages;
+    page++;
+  }
+
+  return allProducts;
 }
