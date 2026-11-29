@@ -122,3 +122,15 @@ export const SettingsIcon = (props: IconProps) => (
 export const SignOutIcon = (props: IconProps) => (
   <Icon {...props} path="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9" />
 );
+export const MapPinIcon = (props: IconProps) => (
+  <Icon {...props} path="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12zM12 12.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5z" />
+);
+export const PencilIcon = (props: IconProps) => (
+  <Icon {...props} path="M4 20h4L19 9l-4-4L4 16zM13.5 6.5l4 4" />
+);
+export const TrashIcon = (props: IconProps) => (
+  <Icon {...props} path="M3 6h18M8 6V4h8v2M6 6l1 15h10l1-15M10 11v6M14 11v6" />
+);
+export const CityIcon = (props: IconProps) => (
+  <Icon {...props} path="M3 21h18M5 21V7l6-3v17M11 21V9h8v12M8 9v.01M8 13v.01M8 17v.01M14 13h2M14 17h2" />
+);

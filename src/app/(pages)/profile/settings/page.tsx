@@ -1,7 +1,8 @@
 export default function SettingsPage() {
   return (
-    <section className="container py-10">
-      <h1 className="text-3xl font-bold text-gray-800">Settings</h1>
-    </section>
+    <div>
+      <h2 className="text-2xl font-bold text-gray-800">Settings</h2>
+      <p className="mt-1 text-gray-500">Manage your account settings</p>
+    </div>
   );
 }
