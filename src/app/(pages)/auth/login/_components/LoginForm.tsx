@@ -3,7 +3,6 @@
 import { zodResolver } from "@hookform/resolvers/zod";
 import { signIn } from "next-auth/react";
 import Link from "next/link";
-import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { useForm } from "react-hook-form";
 import { toast } from "react-toastify";
@@ -11,7 +10,6 @@ import { EyeIcon, EyeOffIcon, FacebookIcon, GoogleIcon, LockIcon, MailIcon, Shie
 import { loginScheme, loginSchemeType } from "../../scheme/login.scheme";
 
 export default function LoginForm() {
-  const router = useRouter();
   const [showPassword, setShowPassword] = useState(false);
 
   const {
@@ -35,7 +33,8 @@ export default function LoginForm() {
 
     if (result?.ok) {
       toast.success("Welcome back!");
-      router.push("/");
+      // Full page load (not router.push): clears the pages Next saved while you were a guest
+      window.location.assign("/");
     } else {
       toast.error(result?.error ?? "Something went wrong, please try again");
     }
